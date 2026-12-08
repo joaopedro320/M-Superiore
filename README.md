@@ -32,7 +32,7 @@ assets/
 - [ ] **GTM:** colar nos slots 1 e 5 (index, obrigado e 404). Ver `TRACKING-QH4.md`.
 - [ ] **Meta Pixel / Google Ads:** slots 3, 4 e 8 (só se não for disparar pelo GTM).
 - [ ] **Webhook (Apps Script):** preencher `webhook` em `assets/js/tracking.js`. Vazio = o formulário monta a mensagem completa e manda direto pro WhatsApp.
-- [ ] **WhatsApp:** configurado com 5531996028911 (briefing). Confirmar com o Matheus.
+- [x] **WhatsApp:** trocado para 5531973557855 (pedido no ClickUp: trocar número do WPP).
 - [ ] **Instagram da QH4 no rodapé:** apontei para `instagram.com/qh4growth`. Confirmar o @ correto.
 - [ ] **Depoimentos/avaliações:** o cliente pediu avaliações de clientes, mas não há texto de depoimento no briefing, então nenhuma foi inventada. Quando houver prints ou textos reais do Google, criar a seção. O rodapé já tem o link "Avalie a Superiore no Google".
 - [ ] **Fotos:** usei as 8 imagens da pasta "Imagens melhoradas". Confirmar que são trabalhos reais da Superiore antes de subir (a seção diz "serviços que já entregamos").

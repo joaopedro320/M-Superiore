@@ -16,7 +16,7 @@ Os slots `[QH4 SLOT n]` aparecem como blocos de comentário grandes no código, 
 ## Config rápida (`assets/js/tracking.js`)
 
 ```js
-whatsapp: '5531996028911',
+whatsapp: '5531973557855',
 webhook: '',                // URL do Apps Script (vazio = manda tudo direto pro WhatsApp)
 adsConversionWhats: '',     // AW-XXXXXXXXX/xxxx
 adsConversionLead: ''       // AW-XXXXXXXXX/xxxx
