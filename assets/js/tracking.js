@@ -6,7 +6,7 @@ window.QH4 = {
   lp: 'lp-marmoraria-superiore',
 
   /* WhatsApp que recebe os leads (DDI + DDD + número, só dígitos) */
-  whatsapp: '5531996028911',
+  whatsapp: '5531973557855',
 
   /* Webhook do Google Apps Script (planilha/CRM).
      VAZIO = o formulário monta a mensagem completa e manda direto pro WhatsApp.
