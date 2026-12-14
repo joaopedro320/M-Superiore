@@ -18,6 +18,7 @@ assets/
   js/tracking.js      CONFIG da LP (WhatsApp, webhook, rótulos)  <- editar aqui
   js/main.js          animações, formulário, galeria
   img/                imagens reais (jpg/png), logo, ícones e og-image
+  img/materiais/      catálogo de chapas por tipo (granitos, marmores, quartzos, quartzitos, laminas)
 ```
 
 ## Como publicar na Vercel
@@ -38,6 +39,16 @@ assets/
 - [ ] **Fotos:** usei as 8 imagens da pasta "Imagens melhoradas". Confirmar que são trabalhos reais da Superiore antes de subir (a seção diz "serviços que já entregamos").
 - [ ] **Logo:** gerada a partir do JPEG do cliente, com fundo transparente (versões branca e escura). Se vier vetor, trocar em `assets/img/logo-*.png`.
 
+## Catálogo de materiais
+
+Pedido do cliente (ClickUp, 14/12/2026): ao clicar em Granitos, Mármores, Quartzos, Quartzitos ou Lâminas ultracompactas, abrir uma parte com as imagens das chapas. A lista de cada tipo fica no objeto `CAT` em `assets/js/main.js`; as imagens ficam em `assets/img/materiais/<tipo>/<nome-sem-acento>.jpg` (900x675). Para incluir um material, adicione o nome no `CAT` e a imagem com o nome correspondente.
+
+Imagens tiradas da pasta do Drive "Catálogo de Materiais - Imagens" (42 de 50). Eventos novos: `material_open` (abriu um tipo) e `material_view` (ampliou uma chapa).
+
+- [ ] **Faltam 8 materiais** (sem foto confiável, ver LEIA-ME da pasta): Granito Branco Siena, Mármore Branco Espírito Santo, Quartzo Cinza Absoluto e Marrom Absoluto, Quartzito Delmare, Lâminas Nero Marquina, Carrara e Camden.
+- [ ] **Quartzo Branco Prime:** no mercado costuma ser composto de mármore, não quartzo. Confirmar com o cliente.
+- [ ] **Quartzos e lâminas:** as fotos são de uma marca específica (Silestone, Compac, Dekton, Neolith, Laminam). Confirmar se é a marca que o cliente vende.
+
 ## Fonte do conteúdo
 
 Só o que está no briefing e na mensagem do Malta. Nada inventado.
@@ -56,6 +67,8 @@ Só o que está no briefing e na mensagem do Malta. Nada inventado.
 | Evento | Quando |
 |---|---|
 | `whatsapp_click` (`wa_local`) | clique em qualquer CTA de WhatsApp |
+| `material_open` (`material_tipo`) | abriu o catálogo de um tipo de material |
+| `material_view` (`material_tipo`, `material`) | ampliou a foto de uma chapa |
 | `form_start` | primeiro campo do formulário preenchido |
 | `generate_lead` | envio válido do formulário |
 | `thank_you_view` | abertura da página de obrigado |

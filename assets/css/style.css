@@ -264,3 +264,32 @@ form .btn{width:100%;justify-content:center;margin-top:6px;padding:1.15rem}
 .bar i{display:block;height:100%;background:var(--brass);width:0;animation:bar 4s linear forwards}
 @keyframes bar{to{width:100%}}
 .big404{font:600 clamp(6rem,22vw,15rem) var(--f-title);line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--brass);margin-bottom:10px}
+
+/* Catálogo de materiais (abre ao clicar na lista) */
+.note-line a{text-decoration:underline;text-underline-offset:3px}
+.cat{position:fixed;inset:0;z-index:80;background:rgba(12,13,15,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;justify-content:flex-end}
+.cat[hidden]{display:none}
+.cat-box{width:min(1080px,100%);height:100%;background:var(--paper);display:flex;flex-direction:column;padding:clamp(22px,3.4vw,44px) clamp(18px,3.4vw,48px) 0;overflow-y:auto;overscroll-behavior:contain;animation:catIn .55s var(--ease)}
+@keyframes catIn{from{transform:translateX(40px);opacity:0}}
+.cat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.cat-top h2{font-size:clamp(1.9rem,3.6vw,3rem);margin-top:14px}
+.cat-x{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid #c9c8c3;background:none;font-size:1.5rem;line-height:1;color:var(--ink);transition:background .3s,color .3s}
+.cat-x:hover{background:var(--ink);color:#fff}
+.cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:24px 0 26px;position:sticky;top:calc(-1 * clamp(22px,3.4vw,44px));background:var(--paper);padding:12px 0;z-index:2}
+.cat-tabs button{border:1px solid #c9c8c3;background:none;border-radius:999px;padding:.55rem 1.05rem;font:500 .88rem var(--f-body);color:var(--ink);transition:background .3s,color .3s,border-color .3s}
+.cat-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:18px}
+.chapa{display:block;width:100%;text-align:left;background:none;border:0;padding:0;color:var(--ink)}
+.chapa .ph{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--mist);box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.chapa img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.chapa:hover img{transform:scale(1.06)}
+.chapa .nm{display:block;margin-top:10px;font:500 .98rem var(--f-title)}
+.cat-foot{position:sticky;bottom:0;margin-top:auto;padding:22px 0;background:linear-gradient(transparent,var(--paper) 22%);display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.cat-foot p{font-size:.82rem;color:#6b6d72;max-width:560px}
+.cat-grid{padding-bottom:24px}
+.lb .lb-cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#fff;font:500 1rem var(--f-title)}
+@media (max-width:640px){
+ .cat-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+ .chapa .nm{font-size:.88rem}
+ .cat-foot .btn{width:100%;justify-content:center}
+}

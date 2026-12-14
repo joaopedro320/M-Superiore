@@ -66,22 +66,123 @@
   }
 
   /* Lightbox */
-  var lb = $('.lb');
+  var lb = $('.lb'), lbImg = lb ? $('img', lb) : null, lbCap = null;
+  var catOpen = false;
   if (lb) {
-    var lbImg = $('img', lb);
+    lbCap = document.createElement('p');
+    lbCap.className = 'lb-cap';
+    lb.appendChild(lbCap);
+  }
+  function openLb(src, alt, cap) {
+    if (!lb) return;
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lbCap.textContent = cap || '';
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lb.classList.remove('on');
+    if (!catOpen) document.body.style.overflow = '';
+  }
+  if (lb) {
     $$('.card').forEach(function (c) {
       c.addEventListener('click', function () {
         var im = $('img', c);
-        lbImg.src = im.currentSrc || im.src;
-        lbImg.alt = im.alt;
-        lb.classList.add('on');
-        document.body.style.overflow = 'hidden';
+        openLb(im.currentSrc || im.src, im.alt);
       });
     });
-    function closeLb() { lb.classList.remove('on'); document.body.style.overflow = ''; }
     lb.addEventListener('click', closeLb);
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
   }
+
+  /* Catálogo de materiais: clicar num material da lista abre as chapas.
+     Imagens em assets/img/materiais/<tipo>/<nome-sem-acento>.jpg */
+  var CAT = {
+    granitos: { t: 'Granitos', s: 'Granito', i: ['Branco Ceará', 'Branco Dallas', 'Branco Itaúnas', 'Cinza Andorinha', 'Cinza Corumbá', 'Preto Absoluto', 'Preto São Gabriel', 'Preto Via Láctea', 'Verde Ubatuba'] },
+    marmores: { t: 'Mármores', s: 'Mármore', i: ['Bege Bahia', 'Branco Carrara', 'Branco Paraná', 'Branco Piguês', 'Crema Marfil', 'Marrom Imperador', 'Nero Marquina', 'Travertino Navona', 'Travertino Romano'] },
+    quartzos: { t: 'Quartzos', s: 'Quartzo', i: ['Branco Prime', 'Branco Stellar', 'Branco Zeus', 'Calacatta', 'Calacatta Gold', 'Carrara', 'Cinza Concrete', 'Preto Stellar'] },
+    quartzitos: { t: 'Quartzitos', s: 'Quartzito', i: ['Cristallo', 'Emerald Green', 'Macaubas', 'Mont Blanc', 'Patagonia', 'Perla Santana', 'Perla Venata', 'Super White', 'Taj Mahal'] },
+    laminas: { t: 'Lâminas ultracompactas', s: 'Lâmina ultracompacta', i: ['Avorio', 'Calacatta', 'Calacatta Gold', 'Laurent', 'Pietra Grey', 'Statuario', 'Travertino'] }
+  };
+  function slug(n) {
+    return n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+  var cat = $('.cat'), lastFocus = null, closeCat = function () {};
+  if (cat) {
+    var catBox = $('.cat-box', cat), catT = $('#cat-t', cat), catTabs = $('.cat-tabs', cat),
+      catGrid = $('.cat-grid', cat), catWa = $('.cat-wa', cat);
+
+    var showCat = function (k) {
+      var c = CAT[k];
+      catT.textContent = c.t;
+      $$('button', catTabs).forEach(function (b) { b.setAttribute('aria-selected', String(b.getAttribute('data-k') === k)); });
+      catGrid.innerHTML = '';
+      c.i.forEach(function (n) {
+        var src = 'assets/img/materiais/' + k + '/' + slug(n) + '.jpg';
+        var label = c.s + ' ' + n;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'chapa';
+        b.setAttribute('aria-label', 'Ampliar: ' + label);
+        b.innerHTML = '<span class="ph"><img loading="lazy" decoding="async" width="900" height="675" alt=""></span><span class="nm"></span>';
+        $('img', b).src = src;
+        $('img', b).alt = label;
+        $('.nm', b).textContent = n;
+        b.addEventListener('click', function () {
+          openLb(src, label, label);
+          qh4Push('material_view', { material_tipo: c.t, material: n });
+        });
+        catGrid.appendChild(b);
+      });
+      catWa.href = qh4WaUrl('Olá! Vim pelo site da Marmoraria e gostaria de um orçamento em ' + c.t.toLowerCase() + '.');
+      catWa.setAttribute('data-k', k);
+      catBox.scrollTop = 0;
+    };
+
+    Object.keys(CAT).forEach(function (k) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = CAT[k].t;
+      b.setAttribute('data-k', k);
+      b.addEventListener('click', function () { showCat(k); });
+      catTabs.appendChild(b);
+    });
+
+    var openCat = function (k) {
+      lastFocus = document.activeElement;
+      showCat(k);
+      cat.hidden = false;
+      catOpen = true;
+      document.body.style.overflow = 'hidden';
+      $('.cat-x', cat).focus();
+      qh4Push('material_open', { material_tipo: CAT[k].t });
+    };
+    closeCat = function () {
+      cat.hidden = true;
+      catOpen = false;
+      document.body.style.overflow = '';
+      if (lastFocus) lastFocus.focus();
+    };
+
+    $$('.mat[data-cat]').forEach(function (a) {
+      a.setAttribute('role', 'button');
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        openCat(a.getAttribute('data-cat'));
+      });
+    });
+    $('.cat-x', cat).addEventListener('click', closeCat);
+    cat.addEventListener('click', function (e) { if (e.target === cat) closeCat(); });
+    catWa.addEventListener('click', function () {
+      qh4Push('whatsapp_click', { wa_local: 'catalogo-' + catWa.getAttribute('data-k') });
+    });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (lb && lb.classList.contains('on')) closeLb();
+    else if (catOpen) closeCat();
+  });
 
   /* FAQ: um aberto por vez */
   $$('details').forEach(function (d) {
